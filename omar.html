@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>English Study Hub | ثالث متوسط</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #0b1220;
+      --panel: #121d2e;
+      --panel-light: #18263a;
+      --line: #29384e;
+      --text: #edf3fb;
+      --muted: #9aabc0;
+      --primary: #70a5ff;
+      --primary-dark: #3e7de0;
+      --green: #35c995;
+      --red: #ff727f;
+      --yellow: #f4c66a;
+      --radius: 18px;
+      --shadow: 0 18px 55px rgba(0, 0, 0, .22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(circle at 10% 0%, #182b47 0, transparent 30%), var(--bg);
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.8;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .english { direction: ltr; text-align: left; font-family: 'Inter', sans-serif; }
+    .app-shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 26px 0 55px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 18px;
+      padding: 17px 20px; border: 1px solid var(--line); border-radius: 22px;
+      background: rgba(18, 29, 46, .88); box-shadow: var(--shadow); backdrop-filter: blur(12px);
+      margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 210px; }
+    .brand-mark {
+      width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px;
+      background: linear-gradient(135deg, #75aaff, #6b6be8); color: #07101d; font-size: 22px; font-weight: 900;
+    }
+    .brand h1 { font-size: 17px; line-height: 1.35; }
+    .brand p { color: var(--muted); font-size: 12px; }
+    .nav { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav button, .secondary-btn, .primary-btn, .quiet-btn {
+      border: 1px solid var(--line); border-radius: 12px; padding: 9px 14px;
+      background: var(--panel-light); color: var(--text); transition: .2s ease;
+    }
+    .nav button { font-size: 13px; }
+    .nav button:hover, .secondary-btn:hover, .quiet-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .nav button.active, .primary-btn {
+      color: #081426; border-color: transparent; font-weight: 800;
+      background: linear-gradient(135deg, #83b5ff, #6595ef);
+    }
+    .primary-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .secondary-btn:disabled, .primary-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+    .screen { display: none; animation: appear .25s ease; }
+    .screen.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .hero {
+      display: grid; grid-template-columns: 1.4fr .8fr; gap: 22px; align-items: stretch;
+      margin-bottom: 23px;
+    }
+    .hero-main, .hero-side, .panel, .stat-card, .topic-card, .word-card, .rule-card, .example-card, .test-card {
+      border: 1px solid var(--line); background: linear-gradient(145deg, rgba(24, 38, 58, .97), rgba(17, 28, 44, .97));
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .hero-main { padding: 31px; position: relative; overflow: hidden; }
+    .hero-main::after { content: 'A+'; position: absolute; left: 20px; bottom: -35px; color: rgba(131,181,255,.08); font: 900 170px 'Inter'; pointer-events: none; }
+    .eyebrow { color: var(--primary); font-size: 12px; font-weight: 800; letter-spacing: 1.7px; }
+    .hero-main h2 { font-size: clamp(27px, 4vw, 42px); line-height: 1.35; margin: 9px 0 12px; }
+    .hero-main p { color: var(--muted); max-width: 620px; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+    .hero-side { padding: 25px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-side h3 { font-size: 16px; margin-bottom: 8px; }
+    .hero-side p { color: var(--muted); font-size: 13px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-bottom: 25px; }
+    .stat-card { padding: 17px; }
+    .stat-card strong { display: block; font: 800 27px 'Inter'; color: var(--primary); direction: ltr; text-align: right; }
+    .stat-card span { color: var(--muted); font-size: 12px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 27px 0 14px; }
+    .section-heading h2 { font-size: 22px; }
+    .section-heading p { color: var(--muted); font-size: 13px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .topic-card { padding: 20px; text-align: right; }
+    .topic-icon { width: 43px; height: 43px; border-radius: 13px; display: grid; place-items: center; background: #223754; font-size: 21px; margin-bottom: 13px; }
+    .topic-card h3 { font-size: 16px; margin-bottom: 5px; }
+    .topic-card p { color: var(--muted); font-size: 12px; margin-bottom: 13px; }
+    .topic-card button { width: 100%; }
+    .panel { padding: 24px; }
+    .panel-intro { color: var(--muted); margin-top: 5px; font-size: 13px; }
+    .search-row { display: flex; gap: 12px; align-items: center; margin: 19px 0; }
+    .search-row input {
+      width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px;
+      background: #0d1726; color: var(--text); outline: none;
+    }
+    .search-row input:focus { border-color: var(--primary); }
+    .word-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .word-card { padding: 16px; box-shadow: none; }
+    .word-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .word-top h3 { font: 700 17px 'Inter'; direction: ltr; text-align: left; }
+    .word-card .meaning { color: var(--primary); font-weight: 700; font-size: 13px; }
+    .word-card .sample { font: 13px 'Inter'; direction: ltr; text-align: left; color: #dbe7f7; margin-top: 9px; }
+    .word-card .translation { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .grammar-grid, .examples-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .rule-card, .example-card { padding: 19px; box-shadow: none; }
+    .rule-card h3, .example-card h3 { font-size: 16px; margin-bottom: 7px; color: var(--primary); }
+    .rule-card p, .example-card p { font-size: 13px; color: var(--muted); }
+    .formula { direction: ltr; text-align: left; font: 600 13px 'Inter'; padding: 10px 12px; background: #0d1726; border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; color: #d7e7ff; }
+    .example-line { direction: ltr; text-align: left; font: 600 14px 'Inter'; color: var(--text); margin-top: 10px; }
+    .example-meaning { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .test-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+    .test-card { padding: 22px; }
+    .test-number { color: var(--primary); font: 800 12px 'Inter'; letter-spacing: 1px; }
+    .test-card h3 { font-size: 21px; margin: 5px 0; }
+    .test-card p { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .test-meta { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 17px; }
+    .pill { border: 1px solid var(--line); border-radius: 30px; padding: 4px 10px; color: var(--muted); font-size: 11px; }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .quiz-top h2 { font-size: 20px; }
+    .question-count { color: var(--muted); font: 700 13px 'Inter'; direction: ltr; }
+    .progress-track { height: 8px; background: #202d40; border-radius: 30px; overflow: hidden; margin-bottom: 20px; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #6e9eff, #38c99b); transition: width .25s; }
+    .question-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: #121e30; }
+    .question-label { display: inline-block; color: var(--primary); font-size: 11px; font-weight: 800; padding: 3px 10px; background: #203651; border-radius: 30px; }
+    .question-text { direction: ltr; text-align: left; font: 700 clamp(17px, 2.5vw, 22px) 'Inter'; margin: 15px 0 20px; line-height: 1.55; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; direction: ltr;
+      padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: #0e1929;
+      font: 500 14px 'Inter'; transition: .15s;
+    }
+    .option:hover { border-color: var(--primary); background: #172942; }
+    .option.selected { border-color: var(--primary); background: #1d3554; box-shadow: inset 0 0 0 1px var(--primary); }
+    .option-letter { width: 27px; height: 27px; display: grid; place-items: center; flex: 0 0 27px; border-radius: 8px; background: #253750; color: #b9d4ff; font-size: 12px; font-weight: 800; }
+    .quiz-controls { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .quiz-controls .left, .quiz-controls .right { display: flex; gap: 9px; }
+    .notice { color: var(--muted); font-size: 12px; margin-top: 12px; }
+    .result-hero { text-align: center; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, #172b43, #111d2e); }
+    .score-circle { width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 15px; border: 8px solid #2f527d; background: #0e1b2d; }
+    .score-circle strong { font: 800 30px 'Inter'; direction: ltr; }
+    .result-hero h2 { font-size: 23px; }
+    .result-hero p { color: var(--muted); font-size: 13px; }
+    .result-stats { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 17px 0; }
+    .result-stats span { font-size: 13px; color: var(--muted); }
+    .result-stats b { color: var(--text); font: 800 17px 'Inter'; margin-left: 4px; }
+    .review-list { display: grid; gap: 10px; margin-top: 18px; }
+    .review-item { padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: #111d2d; }
+    .review-item h4 { font: 600 14px 'Inter'; direction: ltr; text-align: left; margin-bottom: 8px; }
+    .review-item p { font-size: 12px; color: var(--muted); }
+    .review-item .correct-answer { color: var(--green); }
+    .review-item .your-answer { color: var(--red); }
+    .empty-state { color: var(--muted); text-align: center; padding: 30px; }
+    .footer { text-align: center; color: #75869c; font-size: 11px; margin-top: 28px; }
+
+    @media (max-width: 800px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .nav { justify-content: flex-start; width: 100%; }
+      .hero { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .app-shell { width: min(100% - 20px, 1180px); padding-top: 10px; }
+      .topbar, .hero-main, .hero-side, .panel { padding: 17px; }
+      .nav button { flex: 1 1 calc(33.333% - 7px); }
+      .stats { gap: 7px; }
+      .stat-card { padding: 11px; }
+      .stat-card strong { font-size: 21px; }
+      .stat-card span { font-size: 10px; }
+      .word-grid, .grammar-grid, .examples-grid, .test-grid { grid-template-columns: 1fr; }
+      .question-card { padding: 17px; }
+      .quiz-top { align-items: flex-start; flex-direction: column; }
+      .quiz-controls { flex-direction: column; }
+      .quiz-controls .left, .quiz-controls .right { width: 100%; }
+      .quiz-controls button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">EN</div>
+        <div>
+          <h1>English Study Hub</h1>
+          <p>Super Goal 3 · ثالث متوسط</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-screen="home">الرئيسية</button>
+        <button data-screen="vocabulary">الكلمات</button>
+        <button data-screen="grammar">القواعد</button>
+        <button data-screen="examples">الأمثلة</button>
+        <button data-screen="tests">الاختبارات</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="screen active" id="home">
+        <div class="hero">
+          <div class="hero-main">
+            <div class="eyebrow">YOUR ENGLISH REVISION SPACE</div>
+            <h2>ذاكر بذكاء، وتدرّب حتى تتقن.</h2>
+            <p>مراجعة للكلمات والقواعد مع أمثلة واضحة، واختباران تدريبيان. يحتوي كل اختبار على 40 سؤالًا متنوعًا بين المفردات والقواعد، مع النتيجة وشرح الإجابات.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-go="tests">ابدأ الاختبارات</button>
+              <button class="secondary-btn" data-go="grammar">راجع القواعد</button>
+            </div>
+          </div>
+          <aside class="hero-side">
+            <h3>خطة المراجعة</h3>
+            <p>ابدأ بالكلمات، ثم اقرأ القواعد والأمثلة، وبعدها اختبر نفسك. لا تنتقل للإجابة التالية قبل أن تفهم سبب اختيارك.</p>
+          </aside>
+        </div>
+        <div class="stats">
+          <div class="stat-card"><strong>40</strong><span>سؤالًا في كل اختبار</span></div>
+          <div class="stat-card"><strong>2</strong><span>اختبارات تدريبية</span></div>
+          <div class="stat-card"><strong>40+</strong><span>كلمة للمراجعة</span></div>
+        </div>
+        <div class="section-heading"><div><h2>أقسام المذاكرة</h2><p>اختر القسم الذي تريد مراجعته</p></div></div>
+        <div class="quick-grid">
+          <article class="topic-card"><div class="topic-icon">📘</div><h3>Vocabulary</h3><p>الكلمة، معناها بالعربي، وجملة توضح استخدامها.</p><button class="secondary-btn" data-go="vocabulary">افتح الكلمات</button></article>
+          <article class="topic-card"><div class="topic-icon">🧠</div><h3>Grammar</h3><p>شرح القواعد المهمة مع الصيغة وأمثلة قصيرة.</p><button class="secondary-btn" data-go="grammar">افتح القواعد</button></article>
+          <article class="topic-card"><div class="topic-icon">✅</div><h3>Practice Tests</h3><p>اختباران، كل واحد 40 سؤالًا، مع تصحيح تلقائي.</p><button class="secondary-btn" data-go="tests">ابدأ الاختبار</button></article>
+        </div>
+      </section>
+
+      <section class="screen" id="vocabulary">
+        <div class="panel">
+          <div class="section-heading"><div><h2>Vocabulary | الكلمات</h2><p class="panel-intro">احفظ معنى الكلمة، ثم اقرأ المثال الإنجليزي.</p></div></div>
+          <div class="search-row"><input id="wordSearch" type="search" placeholder="ابحث عن كلمة أو معناها بالعربي..." autocomplete="off"></div>
+          <div class="word-grid" id="wordGrid"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="grammar">
+        <div class="panel">
+          <div class="section-heading"><div><h2>Grammar | القواعد</h2><p class="panel-intro">اقرأ الصيغة، وافهم المثال قبل بدء الاختبار.</p></div></div>
+          <div class="grammar-grid" id="grammarGrid"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="examples">
+        <div class="panel">
+          <div class="section-heading"><div><h2>Examples | أمثلة</h2><p class="panel-intro">جمل تجمع أهم الكلمات والقواعد في سياق واضح.</p></div></div>
+          <div class="examples-grid" id="examplesGrid"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="tests">
+        <div class="panel">
+          <div class="section-heading"><div><h2>اختر الاختبار</h2><p class="panel-intro">كل اختبار يحتوي 40 سؤالًا: 20 قواعد و20 كلمات.</p></div></div>
+          <div class="test-grid">
+            <article class="test-card">
+              <div class="test-number">PRACTICE TEST 01</div><h3>الاختبار الأول</h3>
+              <p>تدريب متنوع على أزمنة المستقبل، حروف الجر، الكميات، الضمائر، وكلمات السفر والطبيعة والطعام.</p>
+              <div class="test-meta"><span class="pill">40 سؤالًا</span><span class="pill">20 Grammar</span><span class="pill">20 Vocabulary</span></div>
+              <button class="primary-btn" data-test="0">ابدأ الاختبار الأول</button>
+            </article>
+            <article class="test-card">
+              <div class="test-number">PRACTICE TEST 02</div><h3>الاختبار الثاني</h3>
+              <p>أسئلة جديدة على المستقبل، ترتيب الخطوات، enough وtoo، الضمائر، ومفردات السفر والطبخ والبيئة.</p>
+              <div class="test-meta"><span class="pill">40 سؤالًا</span><span class="pill">20 Grammar</span><span class="pill">20 Vocabulary</span></div>
+              <button class="primary-btn" data-test="1">ابدأ الاختبار الثاني</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="quiz">
+        <div class="panel">
+          <div class="quiz-top"><h2 id="quizTitle">الاختبار</h2><div class="question-count" id="questionCount">01 / 40</div></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="question-card">
+            <span class="question-label" id="questionCategory">GRAMMAR</span>
+            <h3 class="question-text" id="questionText"></h3>
+            <div class="options" id="options"></div>
+          </div>
+          <p class="notice" id="quizNotice">اختر إجابة واحدة، ثم اضغط التالي.</p>
+          <div class="quiz-controls">
+            <div class="left"><button class="secondary-btn" id="prevQuestion">السابق</button><button class="secondary-btn" id="exitQuiz">خروج</button></div>
+            <div class="right"><button class="primary-btn" id="nextQuestion">التالي</button><button class="primary-btn" id="finishQuiz" hidden>إنهاء الاختبار</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="results">
+        <div class="panel">
+          <div class="result-hero">
+            <div class="score-circle"><strong id="scorePercent">0%</strong></div>
+            <h2 id="resultTitle">انتهى الاختبار</h2>
+            <p id="resultMessage"></p>
+            <div class="result-stats">
+              <span><b id="correctCount">0</b> صحيحة</span>
+              <span><b id="wrongCount">0</b> خاطئة</span>
+              <span><b id="finalCount">40</b> المجموع</span>
+            </div>
+            <div class="hero-actions" style="justify-content:center">
+              <button class="primary-btn" id="retryTest">إعادة الاختبار</button>
+              <button class="secondary-btn" id="backToTests">العودة للاختبارات</button>
+            </div>
+          </div>
+          <div class="section-heading"><div><h2>مراجعة الإجابات</h2><p class="panel-intro">ستظهر هنا الأسئلة التي أخطأت فيها مع الإجابة الصحيحة والشرح.</p></div></div>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">English Study Hub · Super Goal 3 · Practice material</footer>
+  </div>
+
+  <script>
+    const vocabulary = [
+      ['Baggage','أمتعة','My baggage is heavy.','أمتعتي ثقيلة.'],
+      ['Boarding pass','بطاقة صعود الطائرة','Show your boarding pass at the gate.','أظهر بطاقة صعود الطائرة عند البوابة.'],
+      ['Carry-on','حقيبة المقصورة','I put my book in my carry-on.','وضعت كتابي في حقيبة المقصورة.'],
+      ['Departure','المغادرة','The departure time is 8:00.','وقت المغادرة الساعة الثامنة.'],
+      ['Gate','بوابة الصعود','Our flight leaves from Gate 5.','رحلتنا تغادر من البوابة الخامسة.'],
+      ['Visa','تأشيرة','You may need a visa to enter the country.','قد تحتاج إلى تأشيرة لدخول الدولة.'],
+      ['Suitcase','حقيبة سفر','My suitcase is next to the door.','حقيبة سفري بجانب الباب.'],
+      ['Flight','رحلة جوية','Our flight is on Monday.','رحلتنا الجوية يوم الاثنين.'],
+      ['Glacier','نهر جليدي / كتلة جليدية ضخمة','The glacier moves very slowly.','يتحرك النهر الجليدي ببطء شديد.'],
+      ['Stream','جدول مائي','A small stream runs through the forest.','يمر جدول مائي صغير عبر الغابة.'],
+      ['Forest','غابة','Many animals live in the forest.','تعيش حيوانات كثيرة في الغابة.'],
+      ['Preserve','يحافظ على / يصون','We should preserve nature.','يجب أن نحافظ على الطبيعة.'],
+      ['Irrigate','يروي الأرض بالماء','Farmers irrigate their fields.','يروي المزارعون حقولهم بالماء.'],
+      ['Recycle','يعيد التدوير','We recycle paper and plastic.','نعيد تدوير الورق والبلاستيك.'],
+      ['Ingredient','مكوّن','Flour is an ingredient in bread.','الدقيق مكوّن في الخبز.'],
+      ['Parsley','بقدونس','Add some parsley to the salad.','أضف قليلًا من البقدونس إلى السلطة.'],
+      ['Seafood','مأكولات بحرية','This restaurant serves seafood.','يقدم هذا المطعم مأكولات بحرية.'],
+      ['Appetizer','مقبّلات','We ordered soup as an appetizer.','طلبنا الحساء كمقبّلات.'],
+      ['Boil','يسلق / يغلي','Boil the water first.','اغلِ الماء أولًا.'],
+      ['Fry','يقلي','Fry the potatoes in hot oil.','اقْلِ البطاطس في زيت ساخن.'],
+      ['Arrival','الوصول','Our arrival time is 6:30.','موعد وصولنا الساعة السادسة والنصف.'],
+      ['Passport','جواز سفر','Keep your passport in a safe place.','احتفظ بجواز سفرك في مكان آمن.'],
+      ['Destination','وجهة','Jeddah is our next destination.','جدة هي وجهتنا القادمة.'],
+      ['Reservation','حجز','I made a reservation for two people.','أجريت حجزًا لشخصين.'],
+      ['Ticket','تذكرة','I bought a train ticket.','اشتريت تذكرة قطار.'],
+      ['Journey','رحلة','The journey took three hours.','استغرقت الرحلة ثلاث ساعات.'],
+      ['Recipe','وصفة','Follow the recipe carefully.','اتبع الوصفة بعناية.'],
+      ['Main course','الطبق الرئيسي','Chicken is the main course.','الدجاج هو الطبق الرئيسي.'],
+      ['Dessert','حلوى / تحلية','We had fruit for dessert.','تناولنا الفاكهة للتحلية.'],
+      ['Steam','يطبخ بالبخار','Steam the vegetables for five minutes.','اطبخ الخضروات بالبخار لمدة خمس دقائق.'],
+      ['Bake','يخبز في الفرن','Bake the cake for 30 minutes.','اخبز الكعكة لمدة 30 دقيقة.'],
+      ['Chop','يفرم / يقطع قطعًا صغيرة','Chop the onions into small pieces.','افرُم البصل إلى قطع صغيرة.'],
+      ['Slice','يقطع إلى شرائح','Slice the tomatoes thinly.','قطّع الطماطم إلى شرائح رفيعة.'],
+      ['Stir','يحرّك','Stir the soup with a spoon.','حرّك الحساء بالملعقة.'],
+      ['Mix','يخلط','Mix the eggs and milk.','اخلط البيض والحليب.'],
+      ['Conserve','يحافظ على / يوفّر','We should conserve water.','يجب أن نحافظ على الماء ونوفّره.'],
+      ['Pollution','تلوث','Air pollution is a serious problem.','تلوث الهواء مشكلة خطيرة.'],
+      ['Drought','جفاف','Drought can harm crops.','قد يضر الجفاف بالمحاصيل.'],
+      ['Wildlife','الحياة البرية','The park protects wildlife.','تحمي الحديقة الحياة البرية.'],
+      ['Environment','البيئة','We all share the environment.','نتشارك جميعًا البيئة.']
+    ];
+
+    const grammar = [
+      {title:'Present Continuous للمستقبل', rule:'نستخدم am / is / are + verb-ing للتحدث عن ترتيب مستقبلي تم الاتفاق عليه، وغالبًا يأتي معه وقت مثل tomorrow أو next week.', formula:'Subject + am / is / are + verb-ing', example:'I am visiting my aunt tomorrow.', meaning:'سأزور عمتي غدًا. هذا ترتيب مستقبلي.'},
+      {title:'Be going to', rule:'نستخدم am / is / are going to + الفعل الأساسي للتعبير عن خطة أو توقع عليه دليل واضح.', formula:'Subject + am / is / are + going to + base verb', example:'Look at the clouds! It is going to rain.', meaning:'انظر إلى الغيوم! يبدو أنها ستمطر.'},
+      {title:'Will للمستقبل', rule:'نستخدم will + الفعل الأساسي للتوقع أو القرار الذي نتخذه لحظة الكلام، ولا نضيف s للفعل بعد will.', formula:'Subject + will + base verb', example:'I think our team will win.', meaning:'أعتقد أن فريقنا سيفوز.'},
+      {title:'Infinitive of Purpose', rule:'نستخدم to + الفعل الأساسي لشرح الهدف أو سبب القيام بالفعل.', formula:'to + base verb', example:'I went to the library to study.', meaning:'ذهبت إلى المكتبة لكي أدرس.'},
+      {title:'Time Clauses', rule:'بعد when و before و after و as soon as عند الحديث عن المستقبل، نستخدم المضارع البسيط في جملة الوقت، وليس will.', formula:'When + present simple, will + base verb', example:'When the bus arrives, we will get on.', meaning:'عندما تصل الحافلة، سنصعد.'},
+      {title:'Prepositions of Movement', rule:'across = من جانب إلى آخر، through = من داخل شيء، over = من فوق، into = إلى الداخل، out of = إلى الخارج، along = بمحاذاة.', formula:'walk across the road · go through the tunnel · jump over the wall', example:'The train went through the tunnel.', meaning:'مر القطار عبر النفق.'},
+      {title:'Quantifiers: much / many', rule:'many مع الأسماء المعدودة الجمع، وmuch مع الأسماء غير المعدودة. ويمكن استخدام a lot of مع النوعين.', formula:'many books · much water · a lot of apples / water', example:'How many books do you have? There is not much milk.', meaning:'كم كتابًا لديك؟ لا يوجد حليب كثير.'},
+      {title:'Quantifiers: a few / a little', rule:'a few مع الأسماء المعدودة الجمع، وa little مع الأسماء غير المعدودة. كلاهما يدل على كمية قليلة لكنها موجودة.', formula:'a few + plural countable noun · a little + uncountable noun', example:'I have a few friends and a little time.', meaning:'لدي بعض الأصدقاء وقليل من الوقت.'},
+      {title:'Enough و Too', rule:'enough تأتي بعد الصفة: tall enough. وتأتي قبل الاسم: enough time. أما too فتعني أكثر من اللازم: too hot.', formula:'adjective + enough · enough + noun · too + adjective', example:'The box is big enough. The tea is too hot.', meaning:'الصندوق كبير بما يكفي. الشاي ساخن أكثر من اللازم.'},
+      {title:'Indefinite Pronouns', rule:'some words: someone / somebody / something / somewhere. كلمات النفي: no one / nobody / nothing / nowhere. وفي الأسئلة والنفي نستخدم غالبًا any- مثل anyone وanything.', formula:'someone = شخص ما · something = شيء ما · anywhere = أي مكان', example:'Would you like something to drink?', meaning:'هل ترغب في شيء تشربه؟'},
+      {title:'Sequence Words', rule:'نستخدم كلمات الترتيب لشرح الخطوات: First (أولًا)، Next / Then (بعد ذلك)، After that (بعد ذلك)، Finally (أخيرًا).', formula:'First → Next → Then → After that → Finally', example:'First, wash the vegetables. Finally, serve the food.', meaning:'أولًا اغسل الخضروات. أخيرًا قدّم الطعام.'},
+      {title:'Reflexive Pronouns', rule:'نستخدم الضمائر الانعكاسية عندما يعود الفعل على الفاعل نفسه، أو للتأكيد على أن الشخص قام بالعمل بنفسه.', formula:'myself, yourself, himself, herself, itself, ourselves, yourselves, themselves', example:'She made the cake herself.', meaning:'هي صنعت الكعكة بنفسها.'},
+      {title:'Because و So', rule:'because تقدم السبب، أما so فتقدم النتيجة. لا تخلط بين وظيفة الكلمتين.', formula:'Result + because + reason · Reason + so + result', example:'I stayed home because I was sick. I was sick, so I stayed home.', meaning:'بقيت في المنزل لأنني كنت مريضًا. كنت مريضًا، لذلك بقيت في المنزل.'},
+      {title:'Present Simple – مراجعة', rule:'نستخدم المضارع البسيط للعادات والحقائق. مع he / she / it نضيف غالبًا s أو es للفعل في الإثبات.', formula:'I / You / We / They + base verb · He / She / It + verb-s', example:'My brother plays football every Friday.', meaning:'أخي يلعب كرة القدم كل يوم جمعة.'},
+      {title:'Used to – مراجعة', rule:'نستخدم used to + الفعل الأساسي للحديث عن عادة أو حالة كانت في الماضي ولم تعد موجودة الآن.', formula:'Subject + used to + base verb', example:'I used to live in a small town.', meaning:'كنت أعيش في بلدة صغيرة في الماضي.'},
+      {title:'Since و For – مراجعة', rule:'since مع نقطة بداية محددة مثل 2020 أو Monday، وfor مع مدة زمنية مثل two years أو three days.', formula:'since + starting point · for + period of time', example:'I have lived here since 2020. I have studied English for two years.', meaning:'أعيش هنا منذ 2020. أدرس الإنجليزية منذ سنتين.'}
+    ];
+
+    const examples = [
+      ['Present continuous','We are flying to Riyadh next week.','سنطير إلى الرياض الأسبوع القادم.'],
+      ['Going to','She is going to make a seafood dish.','هي تنوي إعداد طبق من المأكولات البحرية.'],
+      ['Purpose','He uses a map to find the hotel.','يستخدم خريطة ليجد الفندق.'],
+      ['Time clause','After the plane lands, we will get our baggage.','بعد أن تهبط الطائرة، سنأخذ أمتعتنا.'],
+      ['Quantifiers','There are a few apples, but there is not much juice.','هناك بعض التفاحات، لكن لا يوجد عصير كثير.'],
+      ['Indefinite pronouns','I need something from the supermarket.','أحتاج شيئًا من السوبرماركت.'],
+      ['Reflexive pronouns','They prepared the meal themselves.','جهّزوا الوجبة بأنفسهم.'],
+      ['Because / So','The road was closed, so we took another road.','كان الطريق مغلقًا، لذلك سلكنا طريقًا آخر.'],
+      ['Sequence words','First, boil the water. Then, add the pasta.','أولًا اغْلِ الماء. ثم أضف المعكرونة.'],
+      ['Movement','We walked across the bridge and through the park.','مشينا عبر الجسر ومن خلال الحديقة.']
+    ];
+
+    // Each question: [category, question, options, correct option index, explanation]
+    const tests = [
+      [
+        ['G','I _____ my dentist tomorrow afternoon.',['see','am seeing','will seeing','seeing'],1,'نستخدم المضارع المستمر للتعبير عن ترتيب مستقبلي محدد: am seeing.'],
+        ['G','Look at those clouds! It _____.',['is going to rain','are going to rain','going to rain','will raining'],0,'مع it نستخدم is going to ثم الفعل الأساسي rain.'],
+        ['G','I went to the library _____ study.',['for','because','to','so'],2,'نستخدم to + الفعل الأساسي للتعبير عن الهدف: to study.'],
+        ['G','When the train _____, we will leave.',['will arrive','arriving','arrives','arrive'],2,'بعد When في جملة الوقت المستقبلية نستخدم المضارع البسيط: arrives.'],
+        ['G','Wash your hands before you _____ the food.',['touch','will touch','touching','touched'],0,'بعد before في جملة زمنية تشير إلى المستقبل نستخدم المضارع البسيط.'],
+        ['G','The children walked _____ the tunnel.',['over','through','into','across'],1,'through تعني المرور من داخل شيء أو عبره.'],
+        ['G','Be careful when you walk _____ the street.',['across','through','into','over'],0,'across تعني العبور من جانب إلى الجانب الآخر.'],
+        ['G','The cat jumped _____ the wall.',['into','along','over','through'],2,'over تعني من فوق شيء.'],
+        ['G','There is not _____ water in the bottle.',['many','a few','much','few'],2,'water اسم غير معدود، لذلك نستخدم much.'],
+        ['G','How _____ students are in your class?',['much','many','little','a little'],1,'students اسم معدود جمع، لذلك نستخدم many.'],
+        ['G','I bought _____ oranges at the market.',['a little','much','a few','any'],2,'a few تستخدم مع الأسماء المعدودة بصيغة الجمع.'],
+        ['G','We have _____ time before the bus comes.',['a few','many','a little','few'],2,'time هنا غير معدود، لذلك نستخدم a little.'],
+        ['G','This bag is light _____ for me to carry.',['too','enough','many','much'],1,'enough تأتي بعد الصفة: light enough.'],
+        ['G','Would you like _____ to eat?',['something','nobody','nowhere','anything'],0,'نستخدم something كثيرًا في العروض المهذبة مثل Would you like...?'],
+        ['G','Did you see _____ at the airport?',['someone','anyone','no one','nothing'],1,'في الأسئلة العامة نستخدم anyone غالبًا.'],
+        ['G','I fixed the computer _____.',['myself','himself','ourselves','itself'],0,'I يقابله الضمير الانعكاسي myself.'],
+        ['G','Mona made the cake _____.',['himself','itself','herself','yourself'],2,'Mona مؤنث مفرد، ويقابله herself.'],
+        ['G','We stayed inside _____ it was raining.',['so','because','or','but'],1,'because تقدم السبب: لأنها كانت تمطر.'],
+        ['G','It was late, _____ we went home.',['because','although','so','while'],2,'so تقدم النتيجة: لذلك ذهبنا إلى المنزل.'],
+        ['G','My brother _____ football every Friday.',['play','playing','plays','is play'],2,'مع he / she / it نضيف s للفعل في المضارع البسيط: plays.'],
+        ['V','What does Baggage mean?',['تذكرة','أمتعة','بوابة','تأشيرة'],1,'Baggage تعني الأمتعة أو الحقائب.'],
+        ['V','What is a Boarding pass?',['بطاقة صعود الطائرة','جواز سفر','حقيبة سفر','تذكرة قطار'],0,'Boarding pass هي بطاقة صعود الطائرة.'],
+        ['V','What does Carry-on mean?',['حقيبة تُحمل إلى مقصورة الطائرة','حقيبة كبيرة للشحن فقط','بوابة المطار','موعد الوصول'],0,'Carry-on هي حقيبة صغيرة يأخذها المسافر إلى مقصورة الطائرة.'],
+        ['V','What is the meaning of Departure?',['الوصول','الحجز','المغادرة','الوجهة'],2,'Departure تعني المغادرة.'],
+        ['V','Where do passengers go to board a plane?',['Forest','Gate','Stream','Kitchen'],1,'Gate هي بوابة الصعود إلى الطائرة.'],
+        ['V','What does Visa mean?',['تأشيرة','وصفة','مكوّن','مقبّلات'],0,'Visa تعني تأشيرة دخول إلى دولة.'],
+        ['V','What is a Suitcase?',['جواز سفر','حقيبة سفر','تذكرة','بطاقة صعود'],1,'Suitcase تعني حقيبة السفر.'],
+        ['V','What does Flight mean?',['رحلة جوية','رحلة مشي','وصفة طعام','غابة'],0,'Flight تعني رحلة بالطائرة.'],
+        ['V','What is a Glacier?',['جدول مائي صغير','نهر جليدي / كتلة جليدية ضخمة','غابة','جفاف'],1,'Glacier كتلة ضخمة من الجليد تتحرك ببطء.'],
+        ['V','What does Stream mean?',['جدول مائي','مطار','مكوّن','تأشيرة'],0,'Stream هو جدول مائي صغير.'],
+        ['V','What is a Forest?',['مطار','غابة','حلوى','بوابة'],1,'Forest تعني غابة.'],
+        ['V','What does Preserve mean?',['يقلي','يحافظ على','يقطع','يسافر'],1,'Preserve تعني يحافظ على أو يصون.'],
+        ['V','What does Irrigate mean?',['يروي الأرض بالماء','يعيد التدوير','يخبز','يصل'],0,'Irrigate تعني يروي الأرض أو المحاصيل بالماء.'],
+        ['V','What does Recycle mean?',['يُلوّث','يُعيد التدوير','يُغادر','يَسلق'],1,'Recycle تعني يعيد استخدام المواد بعد تدويرها.'],
+        ['V','What is an Ingredient?',['مكوّن','حقيبة','غابة','تذكرة'],0,'Ingredient هو مكوّن من مكونات وصفة الطعام.'],
+        ['V','What does Parsley mean?',['ريحان','بقدونس','ملح','فلفل'],1,'Parsley هو البقدونس.'],
+        ['V','What is Seafood?',['مأكولات بحرية','حلويات','خضروات','مخبوزات'],0,'Seafood تعني المأكولات البحرية.'],
+        ['V','What is an Appetizer?',['الطبق الرئيسي','مقبّلات','حلوى','مشروب'],1,'Appetizer هو طبق صغير يقدم قبل الطبق الرئيسي.'],
+        ['V','What does Boil mean?',['يقلي','يخبز','يسلق / يغلي','يقطع شرائح'],2,'Boil تعني يسلق الطعام أو يغلي الماء.'],
+        ['V','What does Fry mean?',['يقلي','يبخر','يخلط','يحرّك'],0,'Fry تعني يقلي باستخدام الزيت أو الدهون الساخنة.']
+      ],
+      [
+        ['G','We _____ dinner with our cousins tonight.',['are having','has','have had tomorrow','having'],0,'نستخدم المضارع المستمر لخطط وترتيبات مستقبلية مؤكدة: are having.'],
+        ['G','I think our team _____ the match.',['is going winning','will win','will winning','wins tomorrow yesterday'],1,'نستخدم will + الفعل الأساسي للتوقع: will win.'],
+        ['G','She uses a map _____ find the museum.',['for','because','to','so'],2,'to + الفعل الأساسي يوضح الهدف: to find.'],
+        ['G','After he _____, we will start dinner.',['will arrive','arrives','arriving','arrive'],1,'بعد After في جملة زمنية مستقبلية نستخدم المضارع البسيط: arrives.'],
+        ['G','Please call me as soon as the plane _____.',['lands','will land','landing','land'],0,'بعد as soon as نستخدم المضارع البسيط عند الحديث عن المستقبل.'],
+        ['G','The bird flew _____ the open window.',['across','through','over','along'],1,'through تعني المرور من خلال فتحة أو داخل شيء.'],
+        ['G','We walked _____ the river for an hour.',['along','into','through','over'],0,'along تعني بمحاذاة الشيء أو على امتداده.'],
+        ['G','He went _____ the room and sat down.',['out of','into','across','over'],1,'into تعني إلى داخل المكان.'],
+        ['G','There are _____ chairs in the classroom.',['much','a little','a lot of','little'],2,'a lot of تستخدم مع الأسماء المعدودة وغير المعدودة.'],
+        ['G','There is _____ sugar in my tea.',['a few','many','a little','few'],2,'sugar اسم غير معدود، لذلك نستخدم a little.'],
+        ['G','We do not have _____ eggs.',['some','any','much','a little'],1,'any تستخدم غالبًا في الجمل المنفية مع الأسماء المعدودة الجمع.'],
+        ['G','Would you like _____ juice?',['some','many','a few','few'],0,'some شائعة في العروض والطلبات المهذبة.'],
+        ['G','There is _____ in the empty classroom.',['someone','anything','nobody','somewhere'],2,'nobody تعني لا أحد.'],
+        ['G','I cannot find my keys _____.',['somewhere','anywhere','someone','something'],1,'في النفي نستخدم anywhere بمعنى في أي مكان.'],
+        ['G','_____ cut the vegetables, wash your hands.',['Finally','First','Because','So'],1,'First تستخدم لتقديم أول خطوة.'],
+        ['G','_____ , serve the food while it is hot.',['Finally','Before','Because','Across'],0,'Finally تقدم الخطوة الأخيرة.'],
+        ['G','Omar repaired the bicycle _____.',['herself','itself','himself','themselves'],2,'Omar مذكر مفرد، ويقابله himself.'],
+        ['G','The children enjoyed _____ at the park.',['ourselves','themselves','himself','yourself'],1,'The children جمع، ويقابلهم themselves.'],
+        ['G','The coffee is _____ hot to drink now.',['enough','too','many','a few'],1,'too + adjective تعني أكثر من اللازم: too hot.'],
+        ['G','My father _____ live in a small town.',['use to','used to','using to','uses to'],1,'used to + الفعل الأساسي تصف عادة أو حالة في الماضي.'],
+        ['V','What does Arrival mean?',['المغادرة','الوصول','التأشيرة','الحقيبة'],1,'Arrival تعني الوصول، وهي عكس departure.'],
+        ['V','What is a Passport?',['جواز سفر','بطاقة صعود','حجز','وصفة'],0,'Passport تعني جواز السفر.'],
+        ['V','What does Destination mean?',['وجهة','مغادرة','مقبّلات','تلوث'],0,'Destination هي المكان الذي تتجه إليه الرحلة.'],
+        ['V','What is a Reservation?',['تأشيرة','حجز','حلوى','جدول مائي'],1,'Reservation تعني حجزًا.'],
+        ['V','What does Ticket mean?',['تذكرة','غابة','مكوّن','جفاف'],0,'Ticket تعني تذكرة.'],
+        ['V','What is a Journey?',['رحلة','بوابة','بقدونس','نهر جليدي'],0,'Journey تعني رحلة أو سفرًا.'],
+        ['V','What does Recipe mean?',['وصفة طعام','جواز سفر','تأشيرة','حقيبة'],0,'Recipe تعني وصفة توضح طريقة إعداد الطعام.'],
+        ['V','What is the Main course?',['المقبّلات','الطبق الرئيسي','الحلوى','المشروب'],1,'Main course هو الطبق الرئيسي في الوجبة.'],
+        ['V','What does Dessert mean?',['حلوى / تحلية','طبق رئيسي','مغادرة','تلوث'],0,'Dessert تعني الحلوى التي تقدم غالبًا بعد الطعام.'],
+        ['V','What does Steam mean as a cooking verb?',['يقلي','يطبخ بالبخار','يفرم','يخلط'],1,'Steam تعني يطبخ بالبخار.'],
+        ['V','What does Bake mean?',['يخبز في الفرن','يسلق','يحرّك','يروي الأرض'],0,'Bake تعني يخبز في الفرن.'],
+        ['V','What does Chop mean?',['يفرم / يقطع قطعًا صغيرة','يصل إلى المكان','يحافظ على','يسافر'],0,'Chop تعني يقطع الطعام إلى قطع صغيرة.'],
+        ['V','What does Slice mean?',['يقطع إلى شرائح','يغلي','يعيد التدوير','يغادر'],0,'Slice تعني يقطع إلى شرائح.'],
+        ['V','What does Stir mean?',['يحرّك','يخبز','يصل','يسافر'],0,'Stir تعني يحرّك الطعام بملعقة مثلًا.'],
+        ['V','What does Mix mean?',['يخلط','يقطع شرائح','يسلق','يحافظ على'],0,'Mix تعني يخلط مكونات معًا.'],
+        ['V','What does Conserve mean?',['يهدر','يحافظ على / يوفّر','يقلي','يصل'],1,'Conserve تعني يحافظ على الموارد أو يوفّرها.'],
+        ['V','What is Pollution?',['تلوث','حياة برية','وصفة','وجهة'],0,'Pollution تعني التلوث.'],
+        ['V','What does Drought mean?',['فيضان','جفاف','جدول مائي','غابة'],1,'Drought تعني الجفاف أو فترة طويلة من قلة المطر.'],
+        ['V','What is Wildlife?',['الحياة البرية','بطاقة صعود','مكوّن','تذكرة'],0,'Wildlife تعني الحيوانات والكائنات التي تعيش في الطبيعة.'],
+        ['V','What does Environment mean?',['البيئة','المغادرة','الحلوى','الطائرة'],0,'Environment تعني البيئة المحيطة بنا.']
+      ]
+    ];
+
+    const screens = ['home','vocabulary','grammar','examples','tests','quiz','results'];
+    let currentTest = 0;
+    let currentQuestion = 0;
+    let userAnswers = [];
+
+    function showScreen(name) {
+      screens.forEach(id => document.getElementById(id).classList.toggle('active', id === name));
+      document.querySelectorAll('.nav button').forEach(btn => btn.classList.toggle('active', btn.dataset.screen === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderVocabulary(filter = '') {
+      const grid = document.getElementById('wordGrid');
+      const term = filter.trim().toLowerCase();
+      const rows = vocabulary.filter(item => item.join(' ').toLowerCase().includes(term));
+      grid.innerHTML = rows.length ? rows.map(item => `
+        <article class="word-card">
+          <div class="word-top"><h3>${item[0]}</h3><span class="meaning">${item[1]}</span></div>
+          <p class="sample">${item[2]}</p><p class="translation">${item[3]}</p>
+        </article>`).join('') : '<div class="empty-state">لا توجد كلمة مطابقة لبحثك.</div>';
+    }
+
+    function renderGrammar() {
+      document.getElementById('grammarGrid').innerHTML = grammar.map(item => `
+        <article class="rule-card"><h3>${item.title}</h3><p>${item.rule}</p><div class="formula">${item.formula}</div><div class="example-line">${item.example}</div><div class="example-meaning">${item.meaning}</div></article>`).join('');
+    }
+
+    function renderExamples() {
+      document.getElementById('examplesGrid').innerHTML = examples.map(item => `
+        <article class="example-card"><h3>${item[0]}</h3><div class="example-line">${item[1]}</div><div class="example-meaning">${item[2]}</div></article>`).join('');
+    }
+
+    function startTest(index) {
+      currentTest = index;
+      currentQuestion = 0;
+      userAnswers = Array(tests[index].length).fill(null);
+      document.getElementById('quizTitle').textContent = index === 0 ? 'الاختبار الأول' : 'الاختبار الثاني';
+      showScreen('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const question = tests[currentTest][currentQuestion];
+      const [category, text, options] = question;
+      const selected = userAnswers[currentQuestion];
+      document.getElementById('questionCount').textContent = `${String(currentQuestion + 1).padStart(2, '0')} / 40`;
+      document.getElementById('progressFill').style.width = `${((currentQuestion + 1) / 40) * 100}%`;
+      document.getElementById('questionCategory').textContent = category === 'G' ? 'GRAMMAR · قواعد' : 'VOCABULARY · كلمات';
+      document.getElementById('questionText').textContent = text;
+      document.getElementById('options').innerHTML = options.map((option, index) => `
+        <button class="option ${selected === index ? 'selected' : ''}" data-option="${index}">
+          <span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${option}</span>
+        </button>`).join('');
+      document.getElementById('prevQuestion').disabled = currentQuestion === 0;
+      document.getElementById('nextQuestion').hidden = currentQuestion === 39;
+      document.getElementById('finishQuiz').hidden = currentQuestion !== 39;
+      const unanswered = userAnswers.filter(value => value === null).length;
+      document.getElementById('quizNotice').textContent = selected === null
+        ? 'اختر إجابة واحدة، ثم اضغط التالي. يمكنك الرجوع إلى الأسئلة السابقة.'
+        : `تم اختيار إجابة لهذا السؤال. الأسئلة التي لم تجب عنها: ${unanswered}.`;
+      document.getElementById('finishQuiz').disabled = unanswered > 0;
+      document.getElementById('options').querySelectorAll('[data-option]').forEach(button => {
+        button.addEventListener('click', () => {
+          userAnswers[currentQuestion] = Number(button.dataset.option);
+          renderQuestion();
+        });
+      });
+    }
+
+    function finishTest() {
+      const questions = tests[currentTest];
+      const correct = questions.reduce((sum, question, index) => sum + (userAnswers[index] === question[3] ? 1 : 0), 0);
+      const wrong = questions.length - correct;
+      const percent = Math.round((correct / questions.length) * 100);
+      document.getElementById('scorePercent').textContent = `${percent}%`;
+      document.getElementById('resultTitle').textContent = percent >= 90 ? 'ممتاز! أداء رائع' : percent >= 75 ? 'عمل جيد جدًا!' : percent >= 60 ? 'نتيجة جيدة، واصل التدريب' : 'لا بأس، راجع الأخطاء وحاول مرة أخرى';
+      document.getElementById('resultMessage').textContent = `أنهيت ${currentTest === 0 ? 'الاختبار الأول' : 'الاختبار الثاني'}. راجع الأسئلة التي تحتاج إلى تحسين.`;
+      document.getElementById('correctCount').textContent = correct;
+      document.getElementById('wrongCount').textContent = wrong;
+      document.getElementById('finalCount').textContent = questions.length;
+      const mistakes = questions.map((question, index) => ({ question, index })).filter(item => userAnswers[item.index] !== item.question[3]);
+      document.getElementById('reviewList').innerHTML = mistakes.length ? mistakes.map(({question, index}) => `
+        <article class="review-item">
+          <h4>${index + 1}. ${question[1]}</h4>
+          <p class="your-answer">إجابتك: ${question[2][userAnswers[index]]}</p>
+          <p class="correct-answer">الإجابة الصحيحة: ${question[2][question[3]]}</p>
+          <p>الشرح: ${question[4]}</p>
+        </article>`).join('') : '<div class="empty-state">ممتاز! لم تخطئ في أي سؤال. 🎉</div>';
+      showScreen('results');
+    }
+
+    document.querySelectorAll('[data-screen]').forEach(button => button.addEventListener('click', () => showScreen(button.dataset.screen)));
+    document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => showScreen(button.dataset.go)));
+    document.querySelectorAll('[data-test]').forEach(button => button.addEventListener('click', () => startTest(Number(button.dataset.test))));
+    document.getElementById('wordSearch').addEventListener('input', event => renderVocabulary(event.target.value));
+    document.getElementById('prevQuestion').addEventListener('click', () => { if (currentQuestion > 0) { currentQuestion--; renderQuestion(); } });
+    document.getElementById('nextQuestion').addEventListener('click', () => {
+      if (userAnswers[currentQuestion] === null) { document.getElementById('quizNotice').textContent = 'اختر إجابة أولًا للانتقال إلى السؤال التالي.'; return; }
+      if (currentQuestion < 39) { currentQuestion++; renderQuestion(); }
+    });
+    document.getElementById('finishQuiz').addEventListener('click', () => {
+      if (userAnswers.some(answer => answer === null)) { document.getElementById('quizNotice').textContent = 'أجب عن جميع الأسئلة الأربعين قبل إنهاء الاختبار.'; return; }
+      finishTest();
+    });
+    document.getElementById('exitQuiz').addEventListener('click', () => showScreen('tests'));
+    document.getElementById('retryTest').addEventListener('click', () => startTest(currentTest));
+    document.getElementById('backToTests').addEventListener('click', () => showScreen('tests'));
+
+    renderVocabulary();
+    renderGrammar();
+    renderExamples();
+  </script>
+</body>
+</html>
